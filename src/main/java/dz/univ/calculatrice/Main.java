@@ -2,100 +2,49 @@ package dz.univ.calculatrice;
 
 import java.util.Scanner;
 
-<<<<<<< HEAD
+/** Point d'entrée de la calculatrice. */
 public final class Main {
 
-=======
-/** Interface en ligne de commande de la calculatrice. */
-public final class Main {
->>>>>>> upstream/main
     private Main() {
+        // Classe utilitaire.
     }
 
+    /**
+     * Méthode principale.
+     * @param args arguments de lancement
+     */
     public static void main(final String[] args) {
-<<<<<<< HEAD
         final Scanner scanner = new Scanner(System.in);
 
-        while (true) {
-            System.out.println("=== CALCULATRICE ===");
-            System.out.println("1. Addition");
-            System.out.println("2. Soustraction");
-            System.out.println("0. Quitter");
-            System.out.print("Votre choix : ");
+        System.out.println("=== Calculatrice ===");
+        System.out.println("1. Addition (+)");
+        System.out.println("2. Soustraction (-)");
+        System.out.print("Votre choix : ");
 
-            final String choice = scanner.nextLine();
+        final int choice = scanner.nextInt();
 
-            if ("0".equals(choice)) {
-                System.out.println("Au revoir !");
-                break;
-            }
+        System.out.print("Premier nombre : ");
+        final double first = scanner.nextDouble();
 
-            if (!"1".equals(choice) && !"2".equals(choice)) {
-                System.out.println("Choix invalide.");
-                continue;
-            }
+        System.out.print("Deuxième nombre : ");
+        final double second = scanner.nextDouble();
 
-            System.out.print("Premier nombre : ");
-            final double firstNumber = Double.parseDouble(scanner.nextLine());
+        final Operation operation;
 
-            System.out.print("Deuxième nombre : ");
-            final double secondNumber = Double.parseDouble(scanner.nextLine());
-
-            final Operation operation;
-
-            if ("1".equals(choice)) {
-                operation = new AddOperation();
-            } else {
-                operation = new SubtractOperation();
-            }
-
-            final double result = operation.apply(firstNumber, secondNumber);
-            System.out.println("Résultat : " + result);
+        if (choice == 1) {
+            operation = new AddOperation();
+        } else if (choice == 2) {
+            operation = new SubtractOperation();
+        } else {
+            System.out.println("Choix invalide !");
+            scanner.close();
+            return;
         }
+
+        final double result = operation.execute(first, second);
+
+        System.out.println("Résultat : " + result);
 
         scanner.close();
     }
 }
-=======
-        try (Scanner scanner = new Scanner(System.in)) {
-            boolean running = true;
-            while (running) {
-                System.out.println("\n=== CALCULATRICE ===");
-                System.out.println("1. Addition");
-                System.out.println("2. Soustraction");
-                System.out.println("0. Quitter");
-                System.out.print("Votre choix : ");
-                if (!scanner.hasNextInt()) {
-                    System.out.println("Choix invalide.");
-                    scanner.nextLine();
-                    continue;
-                }
-                int choice = scanner.nextInt();
-                if (choice == 0) {
-                    running = false;
-                } else if (choice == 1 || choice == 2) {
-                    System.out.print("Premier nombre : ");
-                    if (!scanner.hasNextDouble()) {
-                        System.out.println("Nombre invalide.");
-                        scanner.nextLine();
-                        continue;
-                    }
-                    double first = scanner.nextDouble();
-                    System.out.print("Deuxième nombre : ");
-                    if (!scanner.hasNextDouble()) {
-                        System.out.println("Nombre invalide.");
-                        scanner.nextLine();
-                        continue;
-                    }
-                    double second = scanner.nextDouble();
-                    Operation operation = choice == 1
-                            ? new AddOperation() : new SubtractOperation();
-                    System.out.println("Résultat : " + operation.execute(first, second));
-                } else {
-                    System.out.println("Choix invalide.");
-                }
-            }
-        }
-    }
-}
->>>>>>> upstream/main
