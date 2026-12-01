@@ -21,7 +21,7 @@ public final class Main {
                     scanner.nextLine();
                     continue;
                 }
-                int choice = scanner.nextInt();
+                final int choice = scanner.nextInt();
                 if (choice == 0) {
                     running = false;
                 } else if (choice == 1 || choice == 2) {
@@ -31,15 +31,15 @@ public final class Main {
                         scanner.nextLine();
                         continue;
                     }
-                    double first = scanner.nextDouble();
+                    final double first = scanner.nextDouble();
                     System.out.print("Deuxième nombre : ");
                     if (!scanner.hasNextDouble()) {
                         System.out.println("Nombre invalide.");
                         scanner.nextLine();
                         continue;
                     }
-                    double second = scanner.nextDouble();
-                    Operation operation = choice == 1
+                    final double second = scanner.nextDouble();
+                    final Operation operation = choice == 1
                             ? new AddOperation() : new SubtractOperation();
                     System.out.println("Résultat : " + operation.execute(first, second));
                 } else {
