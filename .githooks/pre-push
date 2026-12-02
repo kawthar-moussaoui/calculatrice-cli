@@ -1,2 +1,9 @@
 #!/bin/sh
-mvn -q clean verify
+echo "Verification avant push..."
+mvn -B clean verify
+if [ $? -ne 0 ]; then
+    echo "ERREUR : Push refuse. Corrigez les erreurs."
+    exit 1
+fi
+echo "Verification reussie. Push autorise."
+exit 0

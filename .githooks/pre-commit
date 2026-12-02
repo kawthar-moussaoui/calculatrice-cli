@@ -1,2 +1,11 @@
 #!/bin/sh
-mvn -q test
+echo "Verification avant commit..."
+mvn -B clean verify
+
+if [ $? -ne 0 ]; then
+    echo "ERREUR : Commit refuse. Corrigez les erreurs."
+    exit 1
+fi
+
+echo "Verification reussie. Commit autorise."
+exit 0
