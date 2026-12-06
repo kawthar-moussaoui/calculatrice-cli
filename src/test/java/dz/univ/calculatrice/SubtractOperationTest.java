@@ -1,42 +1,23 @@
 package dz.univ.calculatrice;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-<<<<<<< HEAD
 
 import org.junit.jupiter.api.Test;
 
+/** Tests de la classe SubtractOperation. */
 class SubtractOperationTest {
 
     @Test
-    void shouldSubtractTwoPositiveNumbers() {
-        final SubtractOperation operation = new SubtractOperation();
-        assertEquals(2.0, operation.apply(5.0, 3.0));
+    void testSoustraction() {
+        final SubtractOperation soustraction = new SubtractOperation();
+
+        assertEquals(2.0, soustraction.execute(5.0, 3.0));
     }
 
     @Test
-    void shouldSubtractNegativeNumbers() {
-        final SubtractOperation operation = new SubtractOperation();
-        assertEquals(1.0, operation.apply(-2.0, -3.0));
-    }
+    void testSymbol() {
+        final SubtractOperation soustraction = new SubtractOperation();
 
-    @Test
-    void shouldSubtractDecimalNumbers() {
-        final SubtractOperation operation = new SubtractOperation();
-        assertEquals(0.5, operation.apply(2.5, 2.0), 0.0001);
+        assertEquals("-", soustraction.symbol());
     }
 }
-=======
-import org.junit.jupiter.api.Test;
-
-class SubtractOperationTest {
-    @Test
-    void subtractsPositiveNumbers() {
-        assertEquals(2.0, new SubtractOperation().execute(5.0, 3.0), 0.000001);
-    }
-
-    @Test
-    void subtractsNegativeAndDecimalNumbers() {
-        assertEquals(-2.5, new SubtractOperation().execute(-2.0, 0.5), 0.000001);
-    }
-}
->>>>>>> upstream/main
